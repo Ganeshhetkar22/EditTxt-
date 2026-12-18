@@ -1,45 +1,67 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# EditTxt AI
 
-# Run and deploy your AI Studio app
+EditTxt AI is a browser-based image text editor for detecting, replacing, and
+removing text in images. It combines OCR with editable text styling and
+background reconstruction, then exports the result at the source image's
+resolution.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/b3f73037-afbe-41d6-91fc-3cf972575986
+- Upload PNG, JPEG, or WebP images, or try the included GPS photo sample.
+- Detect text regions with English OCR, then review and edit the detected text.
+- Create and resize text regions manually when OCR misses an area.
+- Adjust typography and text styling, and preview edits against the original.
+- Reconstruct the background where original text is removed.
+- Undo and redo edits, then export as PNG or JPEG.
 
-## Run Locally
+Image editing and OCR run in the browser. The first OCR scan downloads
+Tesseract's English language data, which the browser can cache for later use.
+No Gemini API key, server, or application environment variables are required.
 
-**Prerequisites:** Node.js 20.19+ or 22.12+ (Node.js 24 also works).
+## Technology
 
-1. Open a terminal in this project folder.
-2. Install dependencies:
-   `npm install`
-3. Start the development server:
-   `npm run dev`
-4. Open http://localhost:3000 in your browser.
+- React 19 and TypeScript
+- Vite 8
+- Tesseract.js for OCR
+- Tailwind CSS 4
+- Lucide React icons
 
-No `.env.local` file or Gemini API key is required. The current app runs in the
-browser; the first OCR scan downloads Tesseract's English language data, which
-is then cached by the browser.
+## Run locally
+
+**Prerequisite:** Node.js 22.12 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+To create a production build locally:
+
+```bash
+npm run build
+npm run preview
+```
+
+The production files are generated in `dist/`. Run `npm run lint` to check
+TypeScript types.
 
 ## Deploy to Netlify
 
-This is a static Vite site. The included [netlify.toml](./netlify.toml)
-configures Netlify to use Node.js 22, run `npm run build`, and publish `dist/`.
-No server, Netlify Functions, environment variables, or API key are needed.
+The repository includes a `netlify.toml` configured to run `npm run build`,
+publish `dist/`, and use Node.js 22.
 
 ### Deploy from Git
 
-1. Push this project to a Git provider supported by Netlify.
-2. In Netlify, choose **Add new site → Import an existing project** and select
+1. Push the repository to GitHub (or another Git provider supported by Netlify).
+2. In Netlify, select **Add new site → Import an existing project** and connect
    the repository.
-3. Keep the detected build settings (`npm run build` and `dist`) and deploy.
+3. Use the build command `npm run build` and publish directory `dist` if
+   Netlify does not detect the included configuration.
+4. Deploy. Netlify can build and publish future commits from the connected
+   branch automatically.
 
-Netlify will build on each push to the connected branch.
-
-### Manual deploy
-
-Run `npm install` and `npm run build` locally, then drag the generated `dist`
-folder into Netlify's manual deploy area. For future changes, rebuild and
-upload the updated `dist` folder.
+No environment variables or server-side functions are needed for deployment.
+For a manual deploy, run `npm install` and `npm run build`, then upload the
+generated `dist/` directory to Netlify.
