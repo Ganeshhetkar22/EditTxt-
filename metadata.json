@@ -1,0 +1,6 @@
+{
+  "name": "EditTxt AI",
+  "description": "Free, open-source, browser-based AI image text replacement editor with real OCR, original style preservation, and background reconstruction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
